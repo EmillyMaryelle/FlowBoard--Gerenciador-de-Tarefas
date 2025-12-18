@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowBoard</title>
+    <link href="https://fonts.cdnfonts.com/css/glacial-indifference-2" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="img/logosembg.png" alt="FlowBoard Logo" class="logo">
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <div class="input-group">
+                    <div class="form-control">
+                        <label for="taskTitle">Título <span class="required">*</span></label>
+                        <input type="text" id="taskTitle" placeholder="Digite o título da tarefa">
+                        <small class="error-msg" id="titleError">O título é obrigatório</small>
+                    </div>
+                    
+                    <div class="form-control">
+                        <label for="taskDesc">Descrição</label>
+                        <input type="text" id="taskDesc" placeholder="Digite a descrição da tarefa">
+                    </div>
+
+                    <div class="btn-container">
+                        <button id="addBtn" onclick="addTask()"><i class="fas fa-plus"></i> Adicionar</button>
+                        <button id="updateBtn" onclick="updateTask()" style="display: none;"><i class="fas fa-save"></i> Atualizar</button>
+                        <button id="cancelBtn" onclick="cancelEdit()" style="display: none;"><i class="fas fa-times"></i> Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Pesquisar tarefas...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="lists-section">
+                <div class="task-column">
+                    <h2><i class="fas fa-hourglass-half"></i> Pendentes</h2>
+                    <ul id="pendingList" class="task-list">
+                        <!-- Tarefas pendentes -->
+                    </ul>
+                </div>
+                
+                <div class="task-column">
+                    <h2><i class="fas fa-check-circle"></i> Concluídas</h2>
+                    <ul id="completedList" class="task-list">
+                        <!-- Tarefas concluídas -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Excluir Tarefa</h3>
+            <p>Tem certeza que deseja excluir esta tarefa?</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="modal-btn cancel">Cancelar</button>
+                <button id="confirmDeleteBtn" class="modal-btn confirm">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
